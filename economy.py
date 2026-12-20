@@ -124,3 +124,31 @@ for i in range(5):
     price, name = cheapest[i]
     print(f"{i + 1}. {name:<20} {price:>10,}")
 print()
+
+# --- QUESTION 6: SUMMARY ECONOMY REPORT ---
+# Prints a single clean summary table using the variables calculated above.
+top_cat_pairs = []
+for cat in categories:
+    top_cat_pairs.append((categories[cat], cat))
+top_cat_pairs.sort(reverse=True)
+biggest_cat_count, biggest_cat = top_cat_pairs[0]
+top_price, top_item = expensive[0]
+low_price, low_item = cheapest[0]
+
+print("=" * 40)
+print(f"{'ACNH ECONOMY REPORT':^40}")
+print("=" * 40)
+print(f"{'Total items':<23}{len(items):>17,}")
+print(f"{'Total categories':<23}{len(categories):>17,}")
+print("-" * 40)
+print(f"{'Biggest category':<23}{biggest_cat:>17}")
+print(f"{'Biggest cat. items':<23}{biggest_cat_count:>17,}")
+print(f"{'Most expensive item':<23}{top_item:>17}")
+print(f"{'Highest buy price':<23}{top_price:>17,}")
+print(f"{'Cheapest buyable item':<23}{low_item:>17}")
+print(f"{'Lowest buy price':<23}{low_price:>17,}")
+print("-" * 40)
+print(f"{'Highest avg sell':<23}{best_cat:>17}")
+print(f"{'Lowest avg sell':<23}{worst_cat:>17}")
+print(f"{'Sell / Buy ratio':<23}{'25% (1/4)':>17}")
+print("=" * 40)
