@@ -88,3 +88,23 @@ for avg, cat in cat_avg:
 print(f"Worth the most : {best_cat} ({best_avg:,.1f})")
 print(f"Worth the least: {worst_cat} ({worst_avg:,.1f})")
 print()
+
+# --- QUESTION 4: THE ECONOMY RULE (BUY VS. SELL COMPARISON) ---
+# Compares items that have both sell and buy prices.
+# Shows that the sell price is 1/4 (25%) of the buy price and explains why.
+both_count = 0
+four_x_count = 0
+for item in items:
+    if item[S] != "NA" and item[B] != "NA":
+        both_count += 1
+        sell = int(item[S])
+        buy = int(item[B])
+        if buy // 4 == sell:
+            four_x_count += 1
+
+print("=== 4. THE ECONOMY RULE ===")
+print(f"Items with both sell and buy: {both_count:,}")
+print(f"Items where sell is 25% of buy: {four_x_count:,}")
+print("Rule: Sell price is 1/4 (25%) of buy price (buy = sell * 4).")
+print("Why: Prevents players from buying and reselling items for infinite money.")
+print()
