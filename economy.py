@@ -1,8 +1,10 @@
+# --- FILE READING AND COLUMN INDEXING ---
+# Reads acnh_items.csv using UTF-8 encoding, removes the header row,
+# and stores the index of each column name in variables.
 items = []
 with open("acnh_items.csv", "r", encoding="utf-8") as f:
     for line in f:
         items.append(line.strip().split(","))
-
 
 header = items.pop(0)
 N = header.index("name")
@@ -10,6 +12,9 @@ C = header.index("category")
 S = header.index("sell")
 B = header.index("buy")
 
+
+# --- HELPER SORTING FUNCTION ---
+# Sorts dictionary items from highest to lowest and prints the top n results.
 def top(counts, n):
     pairs = []
     for key in counts:
@@ -17,31 +22,69 @@ def top(counts, n):
     pairs.sort(reverse=True)
     for i in range(n):
         count, key = pairs[i]
-        print(f"{i + 1}. {key:<20} {count:>10,}")
-#1. we are looking for top 5 cateegories.
-cats = {}
+        print(f"{i + 1}. {key:<20} {count:>8,}")
 
+
+# --- QUESTION 1: TOP 5 LARGEST CATEGORIES ---
+# Loops through all items to count how many belong to each category,
+# then uses top() to print the 5 categories with the most items.
+categories = {}
 for item in items:
     cat = item[C]
-    if cat in cats:
-        cats[cat] = cats[cat] + 1
+    if cat in categories:
+        categories[cat] += 1
     else:
-        cats[cat] = 1
+        categories[cat] = 1
+
 print("=== 1. TOP 5 CATEGORIES ===")
-top(cats, 5)
+top(categories, 5)
+print()
 
 
-# 2. Most expensive: Top 5 items with highest buy 
+# --- QUESTION 2: 5 MOST EXPENSIVE BUYABLE ITEMS ---
+# Filters out items where buy is 'NA', converts buy prices to integers,
+# sorts them in descending order, and prints the top 5 with thousand commas.
 expensive = []
 for item in items:
     if item[B] != "NA":
         expensive.append((int(item[B]), item[N]))
 
 expensive.sort(reverse=True)
-print()
 print("=== 2. MOST EXPENSIVE ITEMS ===")
 for i in range(5):
     price, name = expensive[i]
     print(f"{i + 1}. {name:<20} {price:>10,}")
+print()
 
 
+# --- QUESTION 3: AVERAGE SELL PRICE PER CATEGORY ---
+# Calculates total sell value and item count per category (skipping 'NA'),
+# then sorts averages to find the highest and lowest valued categories.
+cat_total = {}
+cat_count = {}
+for item in items:
+    if item[S] != "NA":
+        cat = item[C]
+        sell = int(item[S])
+        if cat in cat_total:
+            cat_total[cat] += sell
+            cat_count[cat] += 1
+        else:
+            cat_total[cat] = sell
+            cat_count[cat] = 1
+
+cat_avg = []
+for cat in cat_total:
+    avg = cat_total[cat] / cat_count[cat]
+    cat_avg.append((avg, cat))
+
+cat_avg.sort(reverse=True)
+best_avg, best_cat = cat_avg[0]
+worst_avg, worst_cat = cat_avg[-1]
+
+print("=== 3. AVERAGE SELL PER CATEGORY ===")
+for avg, cat in cat_avg:
+    print(f"{cat:<20} {avg:>8.1f}")
+print(f"Worth the most : {best_cat} ({best_avg:,.1f})")
+print(f"Worth the least: {worst_cat} ({worst_avg:,.1f})")
+print()
