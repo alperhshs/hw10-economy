@@ -31,5 +31,17 @@ print("=== 1. TOP 5 CATEGORIES ===")
 top(cats, 5)
 
 
+# 2. Most expensive: Top 5 items with highest buy 
+expensive = []
+for item in items:
+    if item[B] != "NA":
+        expensive.append((int(item[B]), item[N]))
+
+expensive.sort(reverse=True)
+print()
+print("=== 2. MOST EXPENSIVE ITEMS ===")
+for i in range(5):
+    price, name = expensive[i]
+    print(f"{i + 1}. {name:<20} {price:>10,}")
 
 
