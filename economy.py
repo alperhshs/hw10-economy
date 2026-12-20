@@ -108,3 +108,19 @@ print(f"Items where sell is 25% of buy: {four_x_count:,}")
 print("Rule: Sell price is 1/4 (25%) of buy price (buy = sell * 4).")
 print("Why: Prevents players from buying and reselling items for infinite money.")
 print()
+
+# --- QUESTION 5 (CUSTOM QUESTION): 5 CHEAPEST BUYABLE ITEMS ---
+# Filters items where buy is not 'NA', sorts them from lowest to highest,
+# and prints the 5 cheapest items that can be bought from the shop.
+cheapest = []
+for item in items:
+    if item[B] != "NA":
+        cheapest.append((int(item[B]), item[N]))
+
+cheapest.sort()
+print("=== 5. CHEAPEST BUYABLE ITEMS ===")
+print("Question: What are the 5 cheapest items that can be bought?")
+for i in range(5):
+    price, name = cheapest[i]
+    print(f"{i + 1}. {name:<20} {price:>10,}")
+print()
